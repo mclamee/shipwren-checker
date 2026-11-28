@@ -1,0 +1,59 @@
+{
+  "rulesVersion": "2026-11-27",
+  "verdict": "fix_before_submitting",
+  "stack": {
+    "framework": "capacitor",
+    "ios": true,
+    "android": true
+  },
+  "counts": {
+    "blocker": 1,
+    "high": 2,
+    "medium": 0,
+    "info": 0
+  },
+  "filesScanned": 3,
+  "findings": [
+    {
+      "rule_id": "PLAY-TARGET-SDK",
+      "severity": "blocker",
+      "store": "google_play",
+      "title": "targetSdk 34 is below API 36",
+      "guideline": "Play target API level (new apps and updates since 2026-08-31)",
+      "fix": "Set compileSdk and targetSdk to 36 and test edge-to-edge and predictive back.",
+      "evidence": [
+        "android/variables.gradle"
+      ]
+    },
+    {
+      "rule_id": "IOS-REMOTE-WEB-SHELL",
+      "severity": "high",
+      "store": "app_store",
+      "title": "Capacitor loads a remote website (server.url) instead of bundled code",
+      "guideline": "4.2 Minimum Functionality; 2.5.2",
+      "fix": "Bundle the built web assets in the app, and add native value (offline use, notifications, widgets, device features). A remote URL lets features change after review.",
+      "evidence": [
+        "capacitor.config.json:1"
+      ]
+    },
+    {
+      "rule_id": "TEMPLATE-IDENTIFIERS",
+      "severity": "high",
+      "store": "both",
+      "title": "Template or default identifiers left in the project",
+      "guideline": "App Store 4.2.6 / 4.3; Play rejects com.example package names",
+      "fix": "Use your own bundle ID/package name, app name, icon and splash. Be ready to answer App Review's questions about who built the app and whether it shares a template.",
+      "evidence": [
+        "capacitor.config.json:1"
+      ]
+    }
+  ],
+  "notChecked": [
+    "Store listing text, screenshots, age rating and privacy labels / Data safety form",
+    "Whether the backend and demo account work during review (2.1)",
+    "Business model questions under 4.3 / 4.2.6 (uniqueness, who owns the content)",
+    "Licensed content, trademarks and regulated categories (health, finance, gambling, kids)"
+  ],
+  "disclaimer": "Heuristic static scan. Confirm each finding at the evidence location. Approval is decided by Apple and Google; rules change, check the official guidelines.",
+  "example": "Synthetic Capacitor fixture (not a customer repository)"
+}

@@ -1,0 +1,15 @@
+# ShipWren — mobile release checks
+
+Choose by the artifact you have:
+
+- Configuration files only: https://shipwren.dev/ runs locally in the browser for free; no account or upload. Source: https://github.com/mclamee/shipwren-checker
+- Want to inspect the shape of a report without paying? GET https://shipwren.dev/sample-report.json — real scanner output for an intentionally misconfigured, synthetic Capacitor fixture, not a customer's repo or an approval prediction.
+- Authorized GitHub mobile repository: the paid Apify tool is shipwren/app-store-rejection-preflight. See https://apify.com/shipwren/app-store-rejection-preflight for current price, availability and terms. At default memory: $0.50 per completed scan and $0.00005 to start. The offline download is a separate product; ask support@shipwren.dev for availability.
+
+## Using Apify from an agent
+
+Use the buyer's Apify account, authorized repository and spending budget. Never put a token in a URL. Before running, check the listing's current event prices and that the buyer has authorized the charge. If unavailable, stop. Do not pay to read the sample.
+
+For a single run: POST https://api.apify.com/v2/acts/shipwren~app-store-rejection-preflight/runs?maxTotalChargeUsd=0.51&memory=512 with Content-Type: application/json and Authorization: Bearer <buyer's Apify token>. Send repoUrl, optional ref (prefer a commit SHA) and optional subDirectory; stores is an array of app_store and/or google_play. A start is billable, so do not automatically retry a POST on timeout.
+
+Save data.id from the response. Read that same run at GET https://api.apify.com/v2/actor-runs/{id}?waitForFinish=60 using the same credential. On SUCCEEDED, read GET https://api.apify.com/v2/actor-runs/{id}/dataset/items. A failed or empty run is not a clean scan. Each finding has a rule_id, store, severity, guideline and suggested fix; inspect evidence in the release target before acting. See notChecked for the limits.
