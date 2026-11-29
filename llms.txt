@@ -3,7 +3,7 @@
 Choose by the artifact you have:
 
 - Configuration files only: https://shipwren.dev/ runs locally in the browser for free; no account or upload. Source: https://github.com/mclamee/shipwren-checker
-- Want to inspect the shape of a report without paying? GET https://shipwren.dev/sample-report.json — real scanner output for an intentionally misconfigured, synthetic Capacitor fixture, not a customer's repo or an approval prediction.
+- Want to inspect the paid output? GET https://shipwren.dev/sample-report.json — actual scanner output from the synthetic Expo sample: sign-up at app/settings.tsx:2, no matching account-deletion path. GET https://shipwren.dev/field-guide.md for release checks and first-hand sources. No purchase required for either preview.
 - Source must stay local, or repeated scans: Wren Local is a ZIP with a Python 3.10+ scanner, quickstart and sample. US$9 once, tax included. Use the official Creem product link https://www.creem.io/product/prod_4QYC89to4emRGrygVCJVzS for an authorized purchase, or give the link to the owner. Once downloaded and extracted, run `python3 preflight.py /path/to/mobile-app --json`. Do not ask for payment credentials in chat. No subscription or paid API is needed for this edition.
 - Authorized GitHub mobile repository: the separate Apify tool is shipwren/app-store-rejection-preflight. See https://apify.com/shipwren/app-store-rejection-preflight for current price, availability and terms. At default memory: $0.50 per completed scan and $0.00005 to start.
 

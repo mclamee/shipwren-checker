@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free App Store &amp; Google Play rejection checker · Wren</title>
-<meta name="description" content="Paste your app.json, package.json, Info.plist, AndroidManifest.xml or PrivacyInfo.xcprivacy and see what will get your app rejected by Apple or Google. Runs in your browser; nothing is uploaded.">
+<meta name="description" content="Check mobile release configs for free. See a source finding from Wren Local, follow a real review case, and verify the fix on the release build. No repository upload.">
 <link rel="icon" href="/wren.png">
 <style>
 :root{--bg:#f6f3ea;--fg:#1d2a2a;--muted:#5d6b6b;--teal:#0d4f52;--card:#fffdf7;--line:#e2dccb;--red:#b3261e;--amber:#9a5b00;--blue:#2f5c8a;--green:#2e6b3f}
@@ -35,10 +35,11 @@ footer{margin-top:40px;color:var(--muted);font-size:.85rem}
 <header>
   <img src="/wren.png" alt="Wren">
   <div>
-    <h1>Will Apple or Google reject your app?</h1>
-    <p class="sub">Free check for the mechanical rejections. Paste or drop your config files. Everything runs in your browser; nothing is uploaded.</p>
+    <h1>What should you check before submitting your app?</h1>
+    <p class="sub">Check your config here for free. For issues that live in source code, Wren Local points to the file and tells you what to try in the release build. Your source stays on your machine.</p>
   </div>
 </header>
+<p><a href="#local">See a source finding and the $9 offline edition</a></p>
 
 <h2>1. Add your files</h2>
 <p class="g">Works with <code>app.json</code> / <code>app.config.json</code>, <code>package.json</code>, <code>Info.plist</code>, <code>AndroidManifest.xml</code>, <code>PrivacyInfo.xcprivacy</code>, <code>build.gradle</code>, <code>eas.json</code>, <code>capacitor.config.json</code>. Paste one or more, or drop them below.</p>
@@ -53,27 +54,18 @@ footer{margin-top:40px;color:var(--muted);font-size:.85rem}
 
 <div id="out"></div>
 
-<div class="cta">
-  <strong>Want the whole repo checked?</strong>
-  <p>The config files are half the story. The full scan reads your source code too: account deletion, Sign in with Apple, IAP vs Stripe, AI data-sharing consent, privacy-manifest API use, hidden "review mode" switches (2.5.19), with <code>file:line</code> evidence and a fix for each finding. It returns JSON your coding agent can act on.</p>
-  <p><a class="btn" href="https://apify.com/shipwren/app-store-rejection-preflight" rel="noopener">Run on Apify · $0.50 per completed scan</a></p>
-  <p>Plus a $0.00005 start fee at the default memory setting. No subscription. Check the price on Apify before starting a run.</p>
-  <p><a href="/sample-report.json">See an example JSON report (free)</a> · <a href="/llms.txt">API instructions for agents</a></p>
+<div id="local" class="cta">
+  <h2>Sign-up works. Can your reviewer find account deletion?</h2>
+  <p>In the bundled example, Wren Local finds sign-up at <b>app/settings.tsx:2</b>. The same file has a way to remove a team member, but that does not delete the member’s account. Pasting the app config above cannot reveal that difference.</p>
+  <p>Open the cited file, then walk the deletion flow in a release build using a disposable account. A source match cannot tell whether the backend deletes the account or just disables it. <a href="/sample-report.json">See the actual JSON from this synthetic example</a>.</p>
+  <p><a class="btn" href="https://www.creem.io/product/prod_4QYC89to4emRGrygVCJVzS" rel="noopener">Get Wren Local · US$9 once</a></p>
+  <p>Tax included. Download a Python 3.10+ CLI, the sample project and three worked review cases. No installation of dependencies, GitHub token or subscription. Rerun it on your own or client projects and share the Markdown report or JSON. Purchase covers this edition.</p>
 </div>
 
-<h2>Need to keep the source on your machine?</h2>
-<p><b>Wren Local</b> checks the source on your own machine. Extract the ZIP, point the Python script at a mobile app folder, and get Markdown or JSON findings with file references. No repository upload, GitHub token or subscription. Requires Python 3.10 or newer.</p>
-<p><a class="btn" href="https://www.creem.io/product/prod_4QYC89to4emRGrygVCJVzS" rel="noopener">Get Wren Local · US$9 once</a></p>
-<p>Tax included. The ZIP contains the scanner, quickstart and sample project. Unlimited local scans with this edition. <a href="/sample-report.json">Preview a report</a> or <a href="mailto:support@shipwren.dev">ask a question</a> before buying.</p>
-
-<h2>What changed recently</h2>
-<table>
-<tr><th>Date</th><th>Change</th></tr>
-<tr><td>2026-10-16</td><td>Apple <b>2.5.19</b>: hidden, dormant or undocumented features can get your developer account terminated. 1.2 now names AI content creation apps.</td></tr>
-<tr><td>2026-08-31</td><td>Google Play requires <b>target API 36</b> for new apps and updates.</td></tr>
-<tr><td>2026-06-09</td><td>Apple tightens <b>4.3(b)</b>: apps "indistinguishable from what's already widely available" are rejected; batch 4.3 + 4.2.6 rejections now come with nine questions.</td></tr>
-<tr><td>2025-11</td><td>Apple <b>5.1.2(i)</b>: get explicit permission before sharing personal data with third-party AI.</td></tr>
-</table>
+<h2>Three cases to rehearse before you submit</h2>
+<p><a href="https://github.com/domits1/Domits/issues/1056">Domits’ review notes</a> say their app offered deactivation instead of deletion. An <a href="https://github.com/expo/expo/issues/49319">Expo developer</a> traced an upload failure to a permission key missing from the archive. A <a href="https://github.com/ionic-team/capacitor/issues/6147">Capacitor developer</a> needed a live reload URL in development but not in production. These are public developer reports, not customer testimonials.</p>
+<p><a href="/field-guide.md">Read the field guide for free</a>: what the scanner can see, what to try on a device, and what to record for the reviewer. Have a different case? <a href="mailto:support@shipwren.dev?subject=Redacted%20review%20case">Send the redacted review wording</a> and what you tried. Leave out credentials, customer data and private source.</p>
+<p>Prefer a hosted run for an authorized GitHub repository? <a href="https://apify.com/shipwren/app-store-rejection-preflight">Check Apify availability</a> ($0.50 per completed scan plus the default $0.00005 start fee). <a href="/llms.txt">Agent instructions</a>.</p>
 
 <footer>
   <p><a href="mailto:support@shipwren.dev">support@shipwren.dev</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms and refunds</a></p>
@@ -151,7 +143,7 @@ function check(all) {
   if (social.length && !apple) add("high", "Social login without a privacy-protecting login option", "App Store 4.8", "If Google/Facebook login creates the main account, add Sign in with Apple (or an equivalent that limits data to name and email and lets users hide their email).", social.join(", "));
   const pay = ["@stripe/stripe-react-native","react-native-paypal","react-native-razorpay","braintree-web-drop-in"].filter(d => pkg[d]);
   const iap = ["react-native-iap","react-native-purchases","expo-iap","expo-in-app-purchases"].some(d => pkg[d]);
-  if (pay.length && !iap) add("high", "Third-party payments without in-app purchase", "App Store 3.1.1; Play Payments policy", "Fine for physical goods and real-world services. Digital content, subscriptions and credits need IAP / Play Billing (storefront exceptions vary).", pay.join(", "));
+  if (pay.length && !iap) add("info", "Payment SDK found: what does the customer buy?", "App Store 3.1.1 / 3.1.3(e); Play Payments policy", "Physical goods and real-world services are not a billing violation. For digital goods, check the billing rules of each storefront.", pay.join(", "));
   const ai = ["openai","@anthropic-ai/sdk","@google/generative-ai","@google/genai","groq-sdk"].filter(d => pkg[d]);
   if (ai.length && (pkg.expo || pkg["react-native"] || pkg["@capacitor/core"])) add("high", "Third-party AI SDK in the app bundle", "App Store 5.1.2(i); key exposure", "Call the AI provider from your backend so the API key isn't in the binary, and ask for permission before sending personal data to a third-party AI.", ai.join(", "));
   if (pkg["react-native-google-mobile-ads"] && !pkg["expo-tracking-transparency"] && !pkg["react-native-tracking-transparency"]) add("high", "Ad SDK without an App Tracking Transparency prompt", "App Store 5.1.2", "Request ATT before personalized ads, or serve non-personalized ads only.", "package.json");
@@ -163,10 +155,10 @@ function check(all) {
     for (const [name, [opt, key]] of Object.entries(EXPO_PLUGIN_PERMS)) {
       if (!pkg[name] && !plugins.some(p => p[0] === name)) continue;
       const cfg = (plugins.find(p => p[0] === name) || [])[1] || {};
-      if (info[key] === "" ) add("blocker", `${key} is empty`, "App Store 5.1.1(i)", "Write what the permission is used for.", "app.json");
-      else if (!info[key] && !cfg[opt]) add("high", `${name} will use Expo's default text for ${key}`, "App Store 5.1.1(i): generic purpose strings are a common rejection", `Set "${opt}" in the ${name} config plugin, e.g. "Used to scan receipts so they can be itemized."`, "app.json");
+      if (info[key] === "" ) add("blocker", `${key} is empty`, "App Store 5.1.1(ii)", "Write what the permission is used for.", "app.json");
+      else if (!info[key] && !cfg[opt]) add("high", `Verify the release purpose string for ${key}`, "App Store 5.1.1(ii)", `Inspect the built app's Info.plist. If ${name} uses this permission, describe the actual user action and why the data is needed.`, "app.json");
     }
-    for (const [k, v] of Object.entries(info)) if (/UsageDescription$/.test(k) && typeof v === "string" && (v.trim() === "" || VAGUE.test(v.trim()))) add("high", `${k} is generic: "${v}"`, "App Store 5.1.1(i)", "Say what the data is used for, e.g. \"Used to take your profile photo.\"", "app.json");
+    for (const [k, v] of Object.entries(info)) if (/UsageDescription$/.test(k) && typeof v === "string" && (v.trim() === "" || VAGUE.test(v.trim()))) add("high", `${k} is generic: "${v}"`, "App Store 5.1.1(ii)", "Say what the data is used for, e.g. \"Used to take your profile photo.\"", "app.json");
     if (/com\.example\.|com\.yourcompany|^com\.myapp/.test(ios.bundleIdentifier||"") || /com\.example\./.test(android.package||"")) add("high", "Template bundle identifier", "App Store 4.2.6 / 4.3; Play rejects com.example", "Use your own reverse-DNS identifier.", "app.json");
     if (["my-app","my-expo-app","app"].includes(expo.slug)) add("medium", `Starter slug "${expo.slug}"`, "4.3 template signals", "Rename the slug and app to your own.", "app.json");
     if (!(ios.config && "usesNonExemptEncryption" in ios.config) && !("ITSAppUsesNonExemptEncryption" in info)) add("medium", "No export-compliance declaration", "Asked on every submission", "If you only use HTTPS/OS crypto, set ios.config.usesNonExemptEncryption: false.", "app.json");
@@ -180,7 +172,7 @@ function check(all) {
 
   for (const f of by("plist")) {
     const d = plistDict(f.text);
-    for (const [k, v] of Object.entries(d)) if (/UsageDescription$/.test(k) && typeof v === "string" && (v.trim() === "" || VAGUE.test(v.trim()) || /^\$\(/.test(v))) add(v.trim()===""?"blocker":"high", `${k} is ${v.trim()===""?"empty":"generic: \""+v+"\""}`, "App Store 5.1.1(i)", "Say what the data is used for.", f.name);
+    for (const [k, v] of Object.entries(d)) if (/UsageDescription$/.test(k) && typeof v === "string" && (v.trim() === "" || VAGUE.test(v.trim()) || /^\$\(/.test(v))) add(v.trim()===""?"blocker":"high", `Check the released ${k} value`, "App Store 5.1.1(ii)", "Verify the expanded, localized purpose string in the built app. Say what the data is used for.", f.name);
     if (!("ITSAppUsesNonExemptEncryption" in d)) add("medium", "No ITSAppUsesNonExemptEncryption", "Export compliance", "Set it to false if you only use OS-provided encryption.", f.name);
     if (/<key>NSAllowsArbitraryLoads<\/key>\s*<true\/>/.test(f.text)) add("medium", "App Transport Security disabled (NSAllowsArbitraryLoads)", "Review asks for justification", "Use HTTPS or scope exceptions to specific domains.", f.name);
   }
@@ -209,19 +201,26 @@ function check(all) {
   }
 
   for (const f of by("capacitor")) {
-    if (/"url"\s*:\s*"https?:\/\/(?!localhost|127\.|10\.|192\.168\.)/.test(f.text)) add("high", "Capacitor loads a remote website (server.url)", "App Store 4.2 / 2.5.2", "Bundle the built web assets, and add native value (offline use, notifications, device features).", f.name);
+    const endpoint = JSON.parse(f.text)?.server?.url;
+    if (typeof endpoint === 'string' && /^https?:\/\//i.test(endpoint)) add("high", "A Capacitor server.url is set. Does it ship?", "Capacitor live reload · verify the release build", "Open capacitor.config.json inside the archived .app. If the URL appears only in development, keep that setup. If the release points to a development server, remove the release override, sync your bundled web assets, rebuild and launch with the server off.", f.name);
     if (/"appId"\s*:\s*"(io\.ionic\.starter|com\.example\.)/.test(f.text)) add("high", "Template appId", "App Store 4.2.6 / 4.3", "Use your own identifier.", f.name);
   }
   return F;
 }
 
 function render(all) {
-  const F = check(all); const order = {blocker:0, high:1, medium:2};
+  const unreadable = [], readable = all.filter(f => {
+    if (!["capacitor", "expo", "package", "eas"].includes(f.kind)) return true;
+    try { const config = JSON.parse(f.text); if (config && typeof config === "object" && !Array.isArray(config)) return true; } catch {}
+    unreadable.push(f.name); return false;
+  });
+  const F = check(readable); const order = {blocker:0, high:1, medium:2, info:3};
   F.sort((a,b) => order[a.sev]-order[b.sev]);
-  const kinds = [...new Set(all.map(f=>f.kind))].filter(k=>k!=="unknown");
+  const kinds = [...new Set(readable.map(f=>f.kind))].filter(k=>k!=="unknown");
   let h = `<h2>2. Results</h2><p class="g">Checked: ${kinds.map(k=>`<code>${esc(k)}</code>`).join(" ") || "nothing recognised"}.</p>`;
-  if (!kinds.length) { $("out").innerHTML = h + `<div class="f"><p>I couldn't recognise that file. Try app.json, package.json, Info.plist, AndroidManifest.xml or PrivacyInfo.xcprivacy.</p></div>`; return; }
-  if (!F.length) h += `<div class="f ok"><span class="sev">nothing found</span><p>No mechanical problems in these files. That doesn't cover your source code (account deletion, login, payments, AI consent): run the full scan for that.</p></div>`;
+  if (unreadable.length) h += `<div class="f"><b>Not checked: ${unreadable.map(esc).join(", ")}</b><p>Use a valid JSON object. For a dynamic config, provide the generated release configuration rather than JavaScript or TypeScript.</p></div>`;
+  if (!kinds.length) { $("out").innerHTML = h + (unreadable.length ? "" : `<div class="f"><p>I couldn't recognise that file. Try app.json, package.json, Info.plist, AndroidManifest.xml or PrivacyInfo.xcprivacy.</p></div>`); return; }
+  if (!F.length) h += `<div class="f ok"><span class="sev">no findings in the checked inputs</span><p>These checks found no matching flags. They do not inspect the compiled app, your store listing or what a reviewer sees on a device.</p></div>`;
   for (const f of F) h += `<div class="f ${f.sev}"><span class="sev">${f.sev}</span><p><b>${esc(f.title)}</b></p><p class="g">${esc(f.guide)} · ${esc(f.where)}</p><p>Fix: ${esc(f.fix)}</p></div>`;
   $("out").innerHTML = h;
   $("out").scrollIntoView({behavior:"smooth"});
